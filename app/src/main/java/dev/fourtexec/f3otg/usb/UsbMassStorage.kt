@@ -417,9 +417,21 @@ class UsbMassStorage private constructor(
                 0,
                 controlTimeout,
             )
-            connection.clearHalt(endpointIn)
-            connection.clearHalt(endpointOut)
+            clearHalt(endpointIn)
+            clearHalt(endpointOut)
         }
+    }
+
+    private fun clearHalt(endpoint: UsbEndpoint) {
+        connection.controlTransfer(
+            0x02, // Host-to-device, standard, endpoint
+            0x01, // CLEAR_FEATURE
+            0x0000, // ENDPOINT_HALT
+            endpoint.address,
+            null,
+            0,
+            controlTimeout,
+        )
     }
 
     override fun close() {

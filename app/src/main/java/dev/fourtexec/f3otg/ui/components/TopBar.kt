@@ -86,7 +86,7 @@ fun F3BottomBar(
 }
 
 @Composable
-private fun BottomItem(
+private fun RowScope.BottomItem(
     route: String,
     label: String,
     icon: ImageVector,
